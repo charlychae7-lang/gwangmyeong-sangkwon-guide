@@ -296,7 +296,8 @@ const MENU=[
  ['trend','상권·시장 트렌드',[['trend','트렌드 분석'],['sns','SNS 분석'],['festival','관광·축제정보'],['news','소상공인 뉴스'],['best','우수 소상공인'],['policy','소상공인 정책'],['support','지원사업 안내']]],
  ['stats','소상공인 대시보드',[['main','주요 통계'],['sales','매출 통계'],['shops','업소 통계'],['pop','인구 통계'],['national','소상공인 통계(국가승인)']]],
  ['gm','광명형 특화',[['circular','지역순환경제 지표'],['zones','생활권별 비교'],['gsupport','광명 지원사업'],['company','광명 기업현황'],['ask','클로드에게 물어보기'],['data','기업 데이터 내려받기']]],
- ['guide','이용안내',[['terms','이용조건·출처·면책'],['intro','서비스 소개'],['install','설치 안내'],['data','기준 데이터'],['opendata','공공데이터 안내'],['notice','공지사항'],['qna','문의사항'],['manual','매뉴얼'],['sitemap','사이트맵']]]
+ ['guide','이용안내',[['terms','이용조건·출처·면책'],['intro','서비스 소개'],['install','설치 안내'],['data','기준 데이터'],['opendata','공공데이터 안내'],['notice','공지사항'],['qna','문의사항'],['manual','매뉴얼'],['sitemap','사이트맵']]],
+ ['install','앱 설치',[['guide','설치 방법']]]
 ];
 const S={m:'analysis',s:'simple',dong:'철산3동',up:'음식',rs:{dong:'철산3동',up:'음식'},lm:true,metric:'shops',theme:'주거 밀집',radius:500,w:{pop:35,comp:30,hh:20,age:15},zone:['철산','하안'],diag:null,ans:{},res:{}};
 const $=s=>document.querySelector(s);
@@ -687,6 +688,7 @@ V['guide-qna']=()=>head('문의사항','의견을 남길 곳은 아직 연결되
 V['guide-sitemap']=()=>head('사이트맵','모든 메뉴를 한눈에 보고 바로 이동합니다.')+`<div class="card sm">${MENU.map(m=>`<div><h2>${m[1]}</h2>${m[2].map(x=>`<button data-go="${m[0]}|${x[0]}">${x[1]}</button>`).join('')}</div>`).join('')}</div>`;
 V['guide-manual']=()=>head('매뉴얼','처음 쓰는 분을 위한 사용법입니다.')+`<div class="card"><details open><summary>1. 처음 시작하기</summary><p>화면 위쪽 메뉴에서 '빅데이터 상권분석'을 누르고 '간단분석'에서 동과 업종을 고르세요.</p></details><details><summary>2. 내 가게 진단하기</summary><p>'내 가게 경영진단'에서 월 매출과 비용을 입력하고 '진단하기'를 누르면 이익 구조가 계산됩니다.</p></details><details><summary>3. 지도 보기</summary><p>'상권지도'에서 보고 싶은 지표를 고르고 동을 누르면 그 동으로 바뀝니다.</p></details><details><summary>4. 자가진단</summary><p>문항마다 가장 가까운 답을 고르고 '결과 보기'를 누르세요.</p></details><details><summary>5. '공공데이터 미제공'이란?</summary><p>이 사이트가 확인한 무료 공공데이터에 없어 수치를 싣지 않은 화면입니다. 소상공인365 등 공식 사이트에서 확인하세요.</p></details></div>`;
 
+V['install-guide']=()=>V['guide-install']();
 /* 공공데이터 안내: 이 사이트에 없는 항목의 후보 자료(조사 결과, 수치는 싣지 않음) */
 const _od=V['guide-opendata'];
 V['guide-opendata']=()=>_od()+`<div class="card scroll" style="margin-top:14px"><h2>아직 싣지 못한 항목의 후보 공공데이터 (2026.12.04 조사)</h2><table class="tl"><tr><th>필요한 항목</th><th>후보 자료(기관)</th><th>확인한 내용</th><th>한계·주의</th></tr>

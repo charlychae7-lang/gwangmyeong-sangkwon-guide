@@ -152,6 +152,19 @@ ul.t,ol.t{margin:6px 0 0;padding-left:20px}
 .tl td,.tl th{text-align:left;white-space:normal;vertical-align:top}
 .disc2{border-left:6px solid #c64040}
 footer p.fd{margin:0 0 6px;line-height:1.6}
+
+/* 앱 설치 배너 */
+#ibar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(720px,calc(100% - 24px));display:none;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#14283b;color:#fff;border-top:3px solid var(--teal);box-shadow:0 10px 30px rgba(10,25,40,.35)}
+#ibar.show{display:flex}
+#ibar .ic{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#0e7c86,#3cb7c3);display:flex;align-items:center;justify-content:center}
+#ibar .tx{flex:1;min-width:0}
+#ibar .tt{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ibar .bd{font-size:12px;font-weight:700;background:#fdf1d6;color:#8a5a00;border-radius:999px;padding:2px 9px}
+#ibar .ss{margin:3px 0 0;font-size:13px;color:#b9cbd6}
+#ibar .go{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;background:#f2b134;color:#14283b;font:700 15px var(--f);padding:12px 18px;cursor:pointer}
+#ibar .go:hover{background:#e39a0b}
+#ibar .x{flex:none;border:0;background:transparent;color:#b9cbd6;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
+@media(max-width:560px){#ibar{flex-wrap:wrap;gap:10px}#ibar .tx{flex:1 1 calc(100% - 70px)}#ibar .go{flex:1}}
 </style>
 </head>
 <body>
@@ -794,6 +807,20 @@ function applySnap(v){
   loadCo(db);
   applySnap(v);
 }catch(e){}})();
+</script>
+<div id="ibar" role="region" aria-label="앱 설치 안내"><div class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div class="tx"><div class="tt">홈 화면에 앱 추가 <span class="bd">앱처럼 접속</span></div><p class="ss">스마트폰·컴퓨터 화면에서 터치 한 번에 접속!</p></div><button type="button" class="go" id="ibar-go" data-go="install|guide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>설치하기</button><button type="button" class="x" id="ibar-x" aria-label="닫기">✕</button></div>
+<script>
+(function(){var bar=document.getElementById('ibar'),dp=null,KEY='gm_ibar_off';
+function off(){try{var v=+localStorage.getItem(KEY)||0;return Date.now()<v}catch(e){return false}}
+function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true}
+function onInstallPage(){return /^#(install|guide-install)/.test(location.hash)}
+function sync(){var show=!standalone()&&!off()&&!onInstallPage();bar.classList.toggle('show',show);document.body.style.paddingBottom=show?'96px':''}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+window.addEventListener('hashchange',sync);
+document.getElementById('ibar-x').addEventListener('click',function(){try{localStorage.setItem(KEY,String(Date.now()+7*864e5))}catch(e){}bar.classList.remove('show');document.body.style.paddingBottom=''});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ibar-go');if(b&&dp){e.stopPropagation();e.preventDefault();var p=dp;dp=null;p.prompt();p.userChoice&&p.userChoice.then(function(r){if(r.outcome==='accepted'){bar.classList.remove('show');document.body.style.paddingBottom=''}})}},true);
+window.addEventListener('appinstalled',function(){bar.classList.remove('show');document.body.style.paddingBottom=''});
+setTimeout(sync,800);})();
 </script>
 </body>
 </html>

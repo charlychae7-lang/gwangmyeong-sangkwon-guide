@@ -820,7 +820,7 @@ window.addEventListener('hashchange',sync);
 document.getElementById('ibar-x').addEventListener('click',function(){try{localStorage.setItem(KEY,String(Date.now()+7*864e5))}catch(e){}bar.classList.remove('show');document.body.style.paddingBottom=''});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ibar-go');if(b&&dp){e.stopPropagation();e.preventDefault();var p=dp;dp=null;p.prompt();p.userChoice&&p.userChoice.then(function(r){if(r.outcome==='accepted'){bar.classList.remove('show');document.body.style.paddingBottom=''}})}},true);
 window.addEventListener('appinstalled',function(){bar.classList.remove('show');document.body.style.paddingBottom=''});
-setTimeout(sync,800);})();
+setTimeout(sync,800);setInterval(sync,700);})();
 </script>
 </body>
 </html>
